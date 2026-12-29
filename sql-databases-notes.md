@@ -32,7 +32,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 - Haladj sorban, és gépeld be a példákat. A lekérdezés olvasva mindig egyszerűbbnek látszik.
 - Végig ugyanazzal az adatbázissal dolgozunk: egy cukrászda termékeivel, vevőivel és rendeléseivel. Ha elrontasz benne valamit, a betöltő szkript újra futtatva visszaállítja.
 - A fejezetek végén „Mi történik?” kérdések és gyakorló feladatok vannak. A feladatoknál zárójelben ott az eredmény, amivel ellenőrizheted magad.
-- A [letölthető fájlok](https://github.com/JuhaszZoltan/SqlDatabases2027/releases/latest) között a `data` mappában a mintaadatok, a `samples` mappában a 18. fejezet két teljes programja van. A jegyzet a programoknak csak a lényeges részeit mutatja, és sorszámmal hivatkozik rájuk.
+- A [letölthető fájlok](https://github.com/JuhaszZoltan/SqlDatabases2027/releases/latest) között a [`data`](data) mappában a mintaadatok, a [`samples`](samples) mappában a 18. fejezet két teljes programja van. A jegyzet a programoknak csak a lényeges részeit mutatja, és sorszámmal hivatkozik rájuk.
 - A **Háttér** dobozok olvasnivalók, átugorhatod őket. A **Vigyázz** dobozokat ne ugord át.
 
 **Mit kell hozzá tudni?** Az 1–17. fejezethez semmit, a 18.-hoz a C# alapjait: osztály, lista, metódus.
@@ -294,7 +294,7 @@ A fejezet végére fut a gépeden egy adatbázis-kezelő, benne van a Habcsók C
 |---|---|
 | MariaDB Server, a legfrissebb LTS kiadás (Windows, x86_64, MSI) | [mariadb.org/download](https://mariadb.org/download/) |
 | Visual Studio Code | [code.visualstudio.com](https://code.visualstudio.com/) |
-| a jegyzet mintaadatai | a letöltött csomag `data` mappája |
+| a jegyzet mintaadatai | a letöltött csomag [`data`](data) mappája |
 
 ## 1.1. Telepítsd a szervert
 
@@ -353,7 +353,7 @@ A lekérdezéseket `.sql` fájlba írjuk, és onnan futtatjuk. Így megmaradnak,
 ## 1.3. Töltsd be a cukrászdát
 
 1. *File*, *Open Folder*: nyisd meg a jegyzet mintaadatait tartalmazó mappát.
-2. Nyisd meg a `pastry-shop-mysql.sql` fájlt. Nézz bele: `CREATE TABLE` és `INSERT` utasítások, egyszerű szöveg.
+2. Nyisd meg a [`pastry-shop-mysql.sql`](data/pastry-shop-mysql.sql) fájlt. Nézz bele: `CREATE TABLE` és `INSERT` utasítások, egyszerű szöveg.
 3. A fájl tetején kattints a **Select a connection** feliratra, és válaszd ki az előbbi kapcsolatot.
 4. Jelöld ki az egész fájlt (`Ctrl+A`), és futtasd: `Ctrl+Enter`.
 5. A DBCode első alkalommal megkérdezi, hol mutassa az eredményt. A **DBCode Panel** a kód alatt nyílik, ezt javasoljuk.
@@ -425,11 +425,11 @@ Ha a válaszban ott van az `MSSQLLocalDB`, kész. A DBCode-ban új kapcsolat, **
 
 > **Vigyázz: két csapda.** A példány neve itt csak `MSSQLLocalDB`; a máshol szokásos `(localdb)\MSSQLLocalDB` alak ezen az űrlapon hibát ad. A *Windows Authentication* pedig hiába hangzik jól: felhasználónevet és jelszót kér. A bejelentkezett Windows-felhasználóhoz az *Integrated* kell.
 
-Töltsd be a `pastry-shop-sqlserver.sql` fájlt, ugyanúgy, mint az előbb. Ha csak SQL Serverrel dolgozol, a Microsoft saját **SQL Server (mssql)** bővítménye is jó választás.
+Töltsd be a [`pastry-shop-sqlserver.sql`](data/pastry-shop-sqlserver.sql) fájlt, ugyanúgy, mint az előbb. Ha csak SQL Serverrel dolgozol, a Microsoft saját **SQL Server (mssql)** bővítménye is jó választás.
 
 ## 1.6. SQLite: egyetlen fájl
 
-Itt nincs szerver, és nincs mit elindítani. Az adatbázis egy fájl, a `pastry-shop.db`. A DBCode-ban **SQLite** csempe, *Storage Type*: **File**, és a *Browse* gombbal keresd meg.
+Itt nincs szerver, és nincs mit elindítani. Az adatbázis egy fájl, a [`pastry-shop.db`](data/pastry-shop.db). A DBCode-ban **SQLite** csempe, *Storage Type*: **File**, és a *Browse* gombbal keresd meg.
 
 > **Vigyázz: másolaton dolgozz.** Az SQLite-fájl a megnyitástól is változhat, és két segédfájl jelenik meg mellette (`-wal`, `-shm`). Az eredetit tedd el, így bármikor visszaállíthatod. Gitbe a két segédfájl ne kerüljön: a `.gitignore`-ba `*.db-wal` és `*.db-shm` való.
 
@@ -3116,7 +3116,7 @@ Mindhez külön adatbázist hozz létre, és a szkript elején töröld, hogy ú
 | **Előfeltétel** | 5. és 8. fejezet |
 | **Becsült idő** | 4–5 tanóra |
 
-> **Kezdés előtt** futtasd le újra a `pastry-shop-mysql.sql` szkriptet. A kimenetek a frissen betöltött adatbázishoz tartoznak, és a szkript rögtön a `pastry_shop`-ot választja ki. Ha közben új kapcsolatot nyitsz: `USE pastry_shop;`.
+> **Kezdés előtt** futtasd le újra a [`pastry-shop-mysql.sql`](data/pastry-shop-mysql.sql) szkriptet. A kimenetek a frissen betöltött adatbázishoz tartoznak, és a szkript rögtön a `pastry_shop`-ot választja ki. Ha közben új kapcsolatot nyitsz: `USE pastry_shop;`.
 
 A `SELECT` ártalmatlan. Az `UPDATE` és a `DELETE` nem: nincs visszavonás gomb, és egy elfelejtett `WHERE` az egész táblát átírja. Ez a fejezet ezért nemcsak az utasításokról szól, hanem arról is, hogyan szokás őket biztonságosan használni.
 
@@ -3326,7 +3326,7 @@ A valóságban ritkán gépelsz adatot. Kapsz egy CSV-t, és az a dolgod, hogy b
 
 **Ablakból** a MariaDB-vel együtt települő HeidiSQL a legegyszerűbb: *Tools*, *Import CSV file*. Állítsd be a mezőelválasztót (magyar Excelből mentve `;`), a karakterkódolást, és azt, hogy az első sor fejléc. (A DBCode *Import Data* parancsa ugyanezt tudja, de az fizetős.)
 
-**SQL-lel** a `LOAD DATA` a leggyorsabb. A `new-customers.csv`:
+**SQL-lel** a `LOAD DATA` a leggyorsabb. A [`new-customers.csv`](data/new-customers.csv):
 
 ```text
 name;email;city;registered_on
@@ -3795,7 +3795,7 @@ Mindegyikhez: egyedek, a kapcsolatok típusa mindkét irányú indoklással, Mer
 | **Előfeltétel** | 7–8. és 10. fejezet |
 | **Becsült idő** | 5–6 tanóra |
 
-> **Kezdés előtt** futtasd le újra a `pastry-shop-mysql.sql` szkriptet. A kimenetek a frissen betöltött adatbázishoz tartoznak, és a szkript rögtön a `pastry_shop`-ot választja ki. Ha közben új kapcsolatot nyitsz: `USE pastry_shop;`.
+> **Kezdés előtt** futtasd le újra a [`pastry-shop-mysql.sql`](data/pastry-shop-mysql.sql) szkriptet. A kimenetek a frissen betöltött adatbázishoz tartoznak, és a szkript rögtön a `pastry_shop`-ot választja ki. Ha közben új kapcsolatot nyitsz: `USE pastry_shop;`.
 
 Tanulók és szakkörök. Színészek és filmek. Receptek és hozzávalók. Rendelések és termékek. Felhasználók és jogosultságok. Alig van olyan valódi adatbázis, amelyben ne lenne több-több kapcsolat, és alig van olyan kezdő, aki elsőre jól oldja meg. Ezért kapott saját fejezetet.
 
@@ -4646,7 +4646,7 @@ A mintaadatbázisban minden lekérdezés azonnal lefut. Harminc terméknél mind
 
 ## 13.1. Egymillió sor
 
-A `big-sales-mysql.sql` szkript létrehoz egy `pastry_big` adatbázist, benne egyetlen `sales` táblával: egymillió eladás, 2022-től 2026 végéig, ötvenezer vevővel. Futtasd le, és keressük meg az 1234-es vevő vásárlásait:
+A [`big-sales-mysql.sql`](data/big-sales-mysql.sql) szkript létrehoz egy `pastry_big` adatbázist, benne egyetlen `sales` táblával: egymillió eladás, 2022-től 2026 végéig, ötvenezer vevővel. Futtasd le, és keressük meg az 1234-es vevő vásárlásait:
 
 ```sql
 SELECT id, customer_no, sold_at, amount
@@ -4858,7 +4858,7 @@ DROP INDEX ix_sales_customer_no ON sales;
 | Lefedő index | minden oszlop a kulcsban | `INCLUDE (amount)` | minden oszlop a kulcsban |
 | Index törlése | `DROP INDEX név ON tábla` | `DROP INDEX név ON tábla` | `DROP INDEX név` |
 
-A nagy táblának SQL Serveres és SQLite-os változata is van (`big-sales-sqlserver.sql`, `big-sales-sqlite.sql`). SQLite-ban ugyanez, előbb index nélkül, aztán indexszel:
+A nagy táblának SQL Serveres és SQLite-os változata is van ([`big-sales-sqlserver.sql`](data/big-sales-sqlserver.sql), [`big-sales-sqlite.sql`](data/big-sales-sqlite.sql)). SQLite-ban ugyanez, előbb index nélkül, aztán indexszel:
 
 ```sql
 DROP INDEX IF EXISTS ix_sales_customer_no;
@@ -4917,7 +4917,7 @@ Mindet a `pastry_big` adatbázisban. Írd fel az időt és az `EXPLAIN` sorát i
 | **Előfeltétel** | 9. fejezet |
 | **Becsült idő** | 3–4 tanóra |
 
-> **Kezdés előtt** futtasd le újra a `pastry-shop-mysql.sql` szkriptet. A kimenetek a frissen betöltött adatbázishoz tartoznak, és a szkript rögtön a `pastry_shop`-ot választja ki. Ha közben új kapcsolatot nyitsz: `USE pastry_shop;`.
+> **Kezdés előtt** futtasd le újra a [`pastry-shop-mysql.sql`](data/pastry-shop-mysql.sql) szkriptet. A kimenetek a frissen betöltött adatbázishoz tartoznak, és a szkript rögtön a `pastry_shop`-ot választja ki. Ha közben új kapcsolatot nyitsz: `USE pastry_shop;`.
 
 Valaki megrendel nyolc Dobostortát. Ehhez be kell írni egy sort az `orders`, egyet az `order_items` táblába, és le kell vonni az alapanyagokat. A második lépés után elmegy az áram. A rendelés megvan, a készlet viszont rossz.
 
@@ -5199,7 +5199,7 @@ Ismétléshez: [MySQL: tranzakciók](https://dev.mysql.com/doc/refman/8.4/en/com
 | **Előfeltétel** | 7., 9. és 14. fejezet |
 | **Becsült idő** | 4–5 tanóra |
 
-> **Kezdés előtt** futtasd le újra a `pastry-shop-mysql.sql` szkriptet. A kimenetek a frissen betöltött adatbázishoz tartoznak, és a szkript rögtön a `pastry_shop`-ot választja ki. Ha közben új kapcsolatot nyitsz: `USE pastry_shop;`.
+> **Kezdés előtt** futtasd le újra a [`pastry-shop-mysql.sql`](data/pastry-shop-mysql.sql) szkriptet. A kimenetek a frissen betöltött adatbázishoz tartoznak, és a szkript rögtön a `pastry_shop`-ot választja ki. Ha közben új kapcsolatot nyitsz: `USE pastry_shop;`.
 
 Az adatbázisban nemcsak adat lehet, hanem kód is. Négyféle, a legegyszerűbbel kezdjük.
 
@@ -5578,7 +5578,7 @@ Ismétléshez: [CREATE VIEW](https://dev.mysql.com/doc/refman/8.4/en/create-view
 | **Előfeltétel** | 9. és 15. fejezet |
 | **Becsült idő** | 2–3 tanóra |
 
-> **Kezdés előtt** futtasd le újra a `pastry-shop-mysql.sql` szkriptet. A kimenetek a frissen betöltött adatbázishoz tartoznak, és a szkript rögtön a `pastry_shop`-ot választja ki. Ha közben új kapcsolatot nyitsz: `USE pastry_shop;`.
+> **Kezdés előtt** futtasd le újra a [`pastry-shop-mysql.sql`](data/pastry-shop-mysql.sql) szkriptet. A kimenetek a frissen betöltött adatbázishoz tartoznak, és a szkript rögtön a `pastry_shop`-ot választja ki. Ha közben új kapcsolatot nyitsz: `USE pastry_shop;`.
 
 Eddig `root`-ként dolgoztál, jelszó nélkül. A `root` mindent megtehet: egy elgépelt mondattal az összes adatbázist törölheti. A saját gépeden ez rendben van. Éles szerveren egyetlen program sem csatlakozhat így.
 
@@ -5764,7 +5764,7 @@ Egy adatbázist háromféleképpen lehet elveszíteni: elromlik a gép, valaki e
 
 ## 17.1. Dump: az adatbázis egy szövegfájlban
 
-A **dump** egy SQL-szkript: `CREATE TABLE` és `INSERT` utasítások, amelyekből az egész adatbázis újra felépíthető. Pontosan olyan, mint a `pastry-shop-mysql.sql`, amellyel a jegyzetet kezdted. Ha beadandó projekthez vagy vizsgamunkához adatbázist kérnek, ezt kell mellékelni.
+A **dump** egy SQL-szkript: `CREATE TABLE` és `INSERT` utasítások, amelyekből az egész adatbázis újra felépíthető. Pontosan olyan, mint a [`pastry-shop-mysql.sql`](data/pastry-shop-mysql.sql), amellyel a jegyzetet kezdted. Ha beadandó projekthez vagy vizsgamunkához adatbázist kérnek, ezt kell mellékelni.
 
 A dumpot a szerverrel együtt települő parancssori program készíti. Nyiss egy terminált a MariaDB `bin` mappájában (`C:\Program Files\MariaDB 12.3\bin`, a szám a verziódtól függ). PowerShellben az aktuális mappa programja elé `.\` kell: `.\mariadb-dump`.
 
@@ -5930,15 +5930,15 @@ Ismétléshez: [MySQL: mentés és helyreállítás](https://dev.mysql.com/doc/r
 | **Előfeltétel** | 9., 14. és 16. fejezet, C# osztályok, listák, kivételkezelés |
 | **Becsült idő** | 5–6 tanóra |
 
-> **Kezdés előtt** futtasd le újra a `pastry-shop-mysql.sql` szkriptet. A kimenetek a frissen betöltött adatbázishoz tartoznak, és a szkript rögtön a `pastry_shop`-ot választja ki. Ha közben új kapcsolatot nyitsz: `USE pastry_shop;`.
+> **Kezdés előtt** futtasd le újra a [`pastry-shop-mysql.sql`](data/pastry-shop-mysql.sql) szkriptet. A kimenetek a frissen betöltött adatbázishoz tartoznak, és a szkript rögtön a `pastry_shop`-ot választja ki. Ha közben új kapcsolatot nyitsz: `USE pastry_shop;`.
 
 Eddig te gépelted a lekérdezéseket. Most a programod fogja.
 
-A fejezet két kis programról szól. Itt a lényeges részeket nézzük meg; a két teljes, megjegyzésekkel ellátott program a letölthető fájlok `samples` mappájában van. Előbb próbáld meg magad összerakni, és akkor nyisd meg, ha elakadtál.
+A fejezet két kis programról szól. Itt a lényeges részeket nézzük meg; a két teljes, megjegyzésekkel ellátott program a letölthető fájlok [`samples`](samples) mappájában van. Előbb próbáld meg magad összerakni, és akkor nyisd meg, ha elakadtál.
 
 ## 18.1. A csomag és a kapcsolat
 
-A .NET minden adatbázishoz ugyanazt a mintát használja (**ADO.NET**), csak a csomag más. Új konzolalkalmazás, `PastryConsole` néven, .NET 10-zel, és a NuGet-csomagkezelőben a **MySqlConnector** (MariaDB-hez is ez kell).
+A .NET minden adatbázishoz ugyanazt a mintát használja (**ADO.NET**), csak a csomag más. Új konzolalkalmazás, [`PastryConsole`](samples/PastryConsole) néven, .NET 10-zel, és a NuGet-csomagkezelőben a **MySqlConnector** (MariaDB-hez is ez kell).
 
 | Szerver | Csomag | Osztályok |
 |---|---|---|
@@ -6119,7 +6119,7 @@ Az adatbázis nem érhető el. Fut a MariaDB szolgáltatás?
 
 ## 18.5. Asztali program: `DataGridView`
 
-Windows Forms-alkalmazás (`PastryManager`), amely listázza, szűri és módosítja a termékeket. A vezérlők:
+Windows Forms-alkalmazás ([`PastryManager`](samples/PastryManager)), amely listázza, szűri és módosítja a termékeket. A vezérlők:
 
 | Vezérlő | Név | Beállítás |
 |---|---|---|

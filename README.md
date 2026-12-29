@@ -2,7 +2,7 @@
 
 Jegyzet a relációs adatbázisokról: lekérdezések, tervezés, és az, ami az ipari gyakorlatban kell hozzá (index, tranzakció, jogok, mentés, használat C#-ból). Azoknak szól, akik most találkoznak először adatbázissal; előismeret csak a C#-os fejezethez kell.
 
-**Verzió:** [0.19.0](https://github.com/JuhaszZoltan/SqlDatabases2027/releases/tag/v0.19.0) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
+**Verzió:** [0.19.1](https://github.com/JuhaszZoltan/SqlDatabases2027/releases/tag/v0.19.1) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
 
 Legfrissebb verzió: https://github.com/JuhaszZoltan/SqlDatabases2027/releases/latest (PDF, és egy zip a mintaadatokkal és a mintaprogramokkal)
 
@@ -44,9 +44,10 @@ A [data](data) mappában a jegyzet két adatbázisa van. Minden adat kitalált.
 
 | Fájl | Mire való? |
 |---|---|
-| `pastry-shop-mysql.sql`, `pastry-shop-sqlserver.sql`, `pastry-shop-sqlite.sql` | a Habcsók Cukrászda adatbázisa a három rendszerre; újra futtatva visszaállítja az eredeti állapotot |
-| `pastry-shop.db` | ugyanez kész SQLite-fájlként |
-| `big-sales-mysql.sql`, `big-sales-sqlserver.sql`, `big-sales-sqlite.sql` | egymillió soros tábla a 13. fejezethez; a szkript állítja elő a sorokat |
+| [`pastry-shop-mysql.sql`](data/pastry-shop-mysql.sql), [`pastry-shop-sqlserver.sql`](data/pastry-shop-sqlserver.sql), [`pastry-shop-sqlite.sql`](data/pastry-shop-sqlite.sql) | a Habcsók Cukrászda adatbázisa a három rendszerre; újra futtatva visszaállítja az eredeti állapotot |
+| [`pastry-shop.db`](data/pastry-shop.db) | ugyanez kész SQLite-fájlként |
+| [`big-sales-mysql.sql`](data/big-sales-mysql.sql), [`big-sales-sqlserver.sql`](data/big-sales-sqlserver.sql), [`big-sales-sqlite.sql`](data/big-sales-sqlite.sql) | egymillió soros tábla a 13. fejezethez; a szkript állítja elő a sorokat |
+| [`new-customers.csv`](data/new-customers.csv) | két új vevő a 9.5. rész importálásához |
 
 ## Mintaprogramok
 

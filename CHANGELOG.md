@@ -1,5 +1,10 @@
 # Változásnapló
 
+## [0.19.1] – 2026-12-29
+
+- A szövegben megnevezett adatfájlok és mintaprogramok neve link: a Markdownban a repó fájljára, a PDF-ben a kiadás címkéjére mutat (bevezető, 1., 9., 11., 13–18. fejezet).
+- Új adatfájl: `new-customers.csv`, a 9.5. rész importálásához. A tananyag szövege nem változott.
+
 ## [0.19.0] – 2026-12-29
 
 Az első kiadás, lektorálás előtt.
@@ -9,4 +14,5 @@ Az első kiadás, lektorálás előtt.
 - Mintaadatbázis (`pastry_shop`) és egymillió soros gyakorlótábla (`pastry_big`) MariaDB-re és MySQL-re, SQL Serverre és SQLite-ra.
 - Két megjegyzésekkel ellátott mintaprogram a `samples` mappában.
 
+[0.19.1]: https://github.com/JuhaszZoltan/SqlDatabases2027/compare/v0.19.0...v0.19.1
 [0.19.0]: https://github.com/JuhaszZoltan/SqlDatabases2027/releases/tag/v0.19.0

@@ -1,4 +1,6 @@
 *.db binary
+# A CSV sorvége CRLF, a LOAD DATA példája erre épül
+*.csv -text
 *.sql text eol=lf
 *.sh text eol=lf
 
