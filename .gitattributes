@@ -1,0 +1,10 @@
+*.db binary
+*.sql text eol=lf
+*.sh text eol=lf
+
+# A GitHub forráscsomagjába csak a feladatok fájljai kerülnek
+/sql-databases-notes.md export-ignore
+/img export-ignore
+/tools export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore

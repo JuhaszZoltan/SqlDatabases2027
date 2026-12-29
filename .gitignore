@@ -1,0 +1,14 @@
+# A PDF a .md fájlból készül (sh tools/build.sh), nem verziózzuk
+sql-databases-notes.pdf
+*.tmp.md
+*.tmp.html
+release/
+node_modules/
+bin/
+obj/
+*.db-wal
+*.db-shm
+__pycache__/
+Thumbs.db
+desktop.ini
+.DS_Store

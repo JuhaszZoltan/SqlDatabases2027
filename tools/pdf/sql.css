@@ -1,0 +1,35 @@
+/* Az adatbázis-jegyzet saját szabályai: a többi stíluslap után töltődik. */
+thead:has(th:empty) { display: table-header-group; }
+thead tr th:empty { display: table-cell; }
+thead:not(:has(th:not(:empty))) { display: none; }
+ul.task-list { margin-left: 3pt; }
+
+/* mermaid-ábrák: a saját méretükben, legfeljebb a hasáb szélességéig és fél oldal magasságig */
+.mermaid-figure { margin: 8pt 0; text-align: center; break-inside: avoid; }
+.mermaid-figure svg { max-width: 100%; max-height: 150mm; height: auto; }
+.mermaid-figure svg p { margin: 0; }
+p:has(+ .mermaid-figure) { break-after: avoid; }
+
+/* kódos lépés és kódos doboz két oldalra törhet, a kódblokk nem */
+li:has(> div.sourceCode), li:has(> pre) { break-inside: auto; }
+li > p:has(+ div.sourceCode), li > p:has(+ pre) { break-inside: avoid; }
+blockquote:has(> div.sourceCode), .keep:has(> blockquote > div.sourceCode) { break-inside: auto; }
+blockquote { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.credits + p { margin-top: 0; }
+
+/* a feladatok sorszáma fejezeten belül folytatódik: a kétjegyűnek is legyen helye */
+ol { padding-left: 20pt; }
+
+/* lekérdezés eredménye (közvetlenül a kód után álló táblázat): csak olyan széles, amennyi kell */
+div.sourceCode + table { width: auto; min-width: 34%; }
+div.sourceCode + table td { padding: 2.2pt 14pt 2.2pt 6pt; }
+div.sourceCode + table th { padding-right: 14pt; text-transform: none; letter-spacing: 0; font-size: 8pt; }
+
+/* képernyőképek */
+img.screenshot { border: 0.5pt solid #b9c4cf; border-radius: 3pt; width: 72%; }
+img.img-dbcode-connections, img.img-dbcode-er-diagram { width: 92%; }
+img.img-dbcode-missing-where { width: 46%; }
+img.img-pastry-manager { width: 48%; }
+figcaption { text-align: center; }
+/* egy blokkban több lekérdezés: egymás után több eredménytábla */
+div.sourceCode + table + table, div.sourceCode + table + table + table { width: auto; min-width: 34%; }

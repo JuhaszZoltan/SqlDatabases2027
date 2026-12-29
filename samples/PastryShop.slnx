@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PastryConsole/PastryConsole.csproj" />
+  <Project Path="PastryManager/PastryManager.csproj" />
+</Solution>
