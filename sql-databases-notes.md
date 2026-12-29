@@ -23,7 +23,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 
 **Miről szól?** Arról, hogyan kérdezel egy adatbázistól, hogyan tervezel olyat, amely évek múlva is használható, és hogyan építed be a programodba. Az első fejezetnél nem kell tudnod, mi az az SQL. Az utolsónál a saját projekted adatbázisát készíted el.
 
-**Milyen adatbázissal?** A fő szöveg MariaDB-re készült, amely a MySQL testvére: a webes projektek nagy része a kettő valamelyikét használja, és az iskolai XAMPP-ban is ez van. A fejezetek végén a „Más szerveren” rész megmutatja, mi más SQL Serveren és SQLite-on. A mintaadatbázis mindhárom rendszerhez megvan, és minden lekérdezést mindhármon lefuttattunk, ahol a rendszer ismeri.
+**Milyen adatbázissal?** A fő szöveg MariaDB-re készült, amely a MySQL testvére: a webes projektek nagy része a kettő valamelyikét használja, és az iskolai XAMPP-ban is ez van. A fejezetek végén a „Más szerveren” rész megmutatja, mi más SQL Serveren és SQLite-on; első olvasáskor nyugodtan átugorhatod. A mintaadatbázis mindhárom rendszerhez megvan, és minden lekérdezést mindhármon lefuttattunk, ahol a rendszer ismeri.
 
 **Mit tartunk fontosnak?** Azt, ami a munkahelyen is számít: olvasható lekérdezések, beszédes nevek, az adatbázisban kikényszerített szabályok, paraméterezett lekérdezések, visszaállítható mentés. Az elméletből annyi van benne, amennyi a jó döntéshez kell. Ahol a tankönyvi megoldás és a gyakorlat eltér, ott megírjuk, miért.
 
@@ -31,7 +31,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 
 - Haladj sorban, és gépeld be a példákat. A lekérdezés olvasva mindig egyszerűbbnek látszik.
 - Végig ugyanazzal az adatbázissal dolgozunk: egy cukrászda termékeivel, vevőivel és rendeléseivel. Ha elrontasz benne valamit, a betöltő szkript újra futtatva visszaállítja.
-- A fejezetek végén „Mi történik?” kérdések és gyakorló feladatok vannak. A feladatoknál zárójelben ott az eredmény, amivel ellenőrizheted magad.
+- A fejezetek végén „Mi történik?” kérdések és gyakorló feladatok vannak. A feladatoknál zárójelben ott az eredmény, amivel ellenőrizheted magad. Az „első” sor `id` szerint értendő, ha a feladat nem mond más sorrendet.
 - A [letölthető fájlok](https://github.com/JuhaszZoltan/SqlDatabases2027/releases/latest) között a [`data`](data) mappában a mintaadatok, a [`samples`](samples) mappában a 18. fejezet két teljes programja van. A jegyzet a programoknak csak a lényeges részeit mutatja, és sorszámmal hivatkozik rájuk.
 - A **Háttér** dobozok olvasnivalók, átugorhatod őket. A **Vigyázz** dobozokat ne ugord át.
 
@@ -953,7 +953,7 @@ A zárójelben az elvárt eredmény áll. Ha nem ezt kapod, nézd meg, melyik so
 7. Azok a termékek, amelyeknek a nevében szóköz van. *(Ellenőrzés: 11 sor, az első: Diós bejgli)*
 8. A 2026-ban regisztrált vevők, a legfrissebb elöl. *(Ellenőrzés: 8 sor, az első: Hegyi Soma · 2026-12-20)*
 9. A két legrégebben felvett dolgozó. *(Ellenőrzés: Halmos Judit · 2019-02-15; Berta Gergő · 2019-03-01)*
-10. Milyen mértékegységek fordulnak elő az alapanyagoknál (`ingredients`)? *(Ellenőrzés: db; kg; l)*
+10. Milyen mértékegységek fordulnak elő az alapanyagoknál (`ingredients`)? Ábécérendben. *(Ellenőrzés: db; kg; l)*
 
 **Kihívás**
 
@@ -1368,8 +1368,8 @@ A teljes lista: [MySQL-függvények](https://dev.mysql.com/doc/refman/8.4/en/fun
 
 **Kihívás**
 
-9. A vevők monogramja: Kovács Dóra → `KD`. *(Ellenőrzés: 20 sor, az első: Kiss Anna · KA)*
-10. Az e-mail-címek tartományneve (a `@` utáni rész), ismétlődés nélkül. *(Ellenőrzés: example.com)*
+9. A vevők monogramja: Kovács Dóra → `KD`. A kétjegyű betűkből (Sz, Zs) elég az első karakter. *(Ellenőrzés: 20 sor, az első: Kiss Anna · KA)*
+10. Az e-mail-címek tartományneve (a `@` utáni rész), ismétlődés nélkül, ábécérendben. *(Ellenőrzés: example.com)*
 11. Rejtsd el a telefonszámok közepét: `+36 30 *** 1370`. *(Ellenőrzés: 15 sor, az első: Kiss Anna · +36 30 *** 1037)*
 
 ---
@@ -1699,14 +1699,14 @@ ORDER BY …;
 
 1. Hány kapható termék van? *(Ellenőrzés: 26)*
 2. A legkisebb, a legnagyobb és az átlagos fizetés; az átlag egészre kerekítve. *(Ellenőrzés: 290000 · 780000 · 498667)*
-3. Hány rendelés van az egyes állapotokban? *(Ellenőrzés: 4 sor, az első: átvett · 52)*
+3. Hány rendelés van az egyes állapotokban? A legtöbb elöl. *(Ellenőrzés: 4 sor, az első: átvett · 52)*
 
 **Alapfeladatok**
 
 4. A teljes bevétel: az összes tétel `quantity * unit_price` értékének összege. *(Ellenőrzés: 409440)*
 5. Az öt legnagyobb értékű rendelés azonosítója és értéke. *(Ellenőrzés: 5 sor, az első: 54 · 20860)*
 6. Termékenként az eladott darabszám és a bevétel, a bevétel szerint csökkenően. *(Ellenőrzés: 25 sor, az első: 1 · 40 · 46100)*
-7. Dolgozónként a kezelt rendelések száma, de csak ahol legalább tíz van. *(Ellenőrzés: 5 · 22; 6 · 22; 7 · 10)*
+7. Dolgozónként a kezelt rendelések száma, de csak ahol legalább tíz van, a legtöbb elöl. *(Ellenőrzés: 5 · 22; 6 · 22; 7 · 10)*
 8. Az évente regisztrált vevők száma. *(Ellenőrzés: 2024 · 5; 2025 · 7; 2026 · 8)*
 
 **Kihívás**
@@ -2005,20 +2005,20 @@ Ismétléshez: [MySQL: JOIN](https://dev.mysql.com/doc/refman/8.4/en/join.html).
 
 1. A fagylaltok neve és ára, a kategória **nevére** szűrve. *(Ellenőrzés: 4 sor, az első: Vaníliafagylalt · 450)*
 2. Az október 10-i és az utáni rendelések időpontja és a kezelő dolgozó neve. *(Ellenőrzés: 36 sor, az első: 2026-10-10 11:01:00 · Orosz Máté)*
-3. Mely termékeket rendelték a 10-es rendelésben? *(Ellenőrzés: 4 sor, az első: Francia krémes · 4)*
+3. Mely termékeket rendelték a 10-es rendelésben? Név szerint. *(Ellenőrzés: 4 sor, az első: Francia krémes · 4)*
 
 **Alapfeladatok**
 
 4. Kategóriánként a termékek száma és átlagára, a kategória nevével, egészre kerekítve. *(Ellenőrzés: 5 sor, az első: torta · 6 · 1293)*
-5. Városonként a rendelések száma. *(Ellenőrzés: 4 sor, az első: Budapest · 35)*
+5. Városonként a rendelések száma, a legtöbb elöl. *(Ellenőrzés: 4 sor, az első: Budapest · 35)*
 6. Az öt legtöbbet költő vevő neve és költése. *(Ellenőrzés: 5 sor, az első: Kiss Anna · 77380)*
-7. Milyen hozzávalók kellenek a Dobostortához, és mennyi (`recipe_items`, `ingredients`)? *(Ellenőrzés: 5 sor, az első: cukor · 0.030 · kg)*
+7. Milyen hozzávalók kellenek a Dobostortához, és mennyi (`recipe_items`, `ingredients`)? A hozzávaló neve szerint. *(Ellenőrzés: 5 sor, az első: cukor · 0.030 · kg)*
 
 **Kihívás**
 
-8. A bevétel kategóriánként és hónaponként. *(Ellenőrzés: 19 sor, az első: torta · 2026-09 · 30520)*
+8. A bevétel kategóriánként és hónaponként, a kategória azonosítója, azon belül a hónap szerint. *(Ellenőrzés: 19 sor, az első: torta · 2026-09 · 30520)*
 9. Mennyi az egyes termékek alapanyagköltsége (`recipe_items.quantity * unit_cost`), és hány százaléka ez az eladási árnak? A legdrágábban előállítható elöl. *(Ellenőrzés: 13 sor, az első: Diós bejgli · 1306 · 33)*
-10. Mely termékpárok szerepeltek együtt legalább három rendelésben? (Az 5.5. önmagával összekapcsolt táblája segít, de most az `order_items`-szel.) *(Ellenőrzés: 9 sor, az első: Dobostorta · Eszpresszó · 5)*
+10. Mely termékpárok szerepeltek együtt legalább három rendelésben? (Az 5.5. önmagával összekapcsolt táblája segít, de most az `order_items`-szel.) A leggyakoribb elöl. *(Ellenőrzés: 9 sor, az első: Dobostorta · Eszpresszó · 5)*
 
 ---
 
@@ -2241,13 +2241,13 @@ A feladatok szövegéből is kiderül. „Minden vevő, és a rendelései száma
 **Alapfeladatok**
 
 3. Minden vevő neve és rendeléseinek száma, a nullákkal együtt; a legkevesebb elöl. *(Ellenőrzés: 20 sor, az első: Lakatos Bence · 0)*
-4. Minden termék és az összes eladott darabszáma; amiből nem fogyott, ott 0. *(Ellenőrzés: 28 sor, az első: Sütőtökfagylalt · 0)*
+4. Minden termék és az összes eladott darabszáma; amiből nem fogyott, ott 0. A legkevesebb elöl. *(Ellenőrzés: 28 sor, az első: Sütőtökfagylalt · 0)*
 5. A termékek, amelyeknek nincs receptjük (`recipe_items`). *(Ellenőrzés: 15 sor, az első: Francia krémes)*
-6. Főnökönként a közvetlen beosztottak száma. *(Ellenőrzés: Halmos Judit · 4; Berta Gergő · 2; Vass Lilla · 2)*
+6. Főnökönként a közvetlen beosztottak száma, a legtöbb elöl. *(Ellenőrzés: Halmos Judit · 4; Berta Gergő · 2; Vass Lilla · 2)*
 
 **Kihívás**
 
-7. Minden dolgozó, és hogy decemberben hány rendelést kezelt. A nullák is kellenek! *(Ellenőrzés: 9 sor, az első: Vass Lilla · 5)*
+7. Minden dolgozó, és hogy decemberben hány rendelést kezelt. A nullák is kellenek! A legtöbb elöl. *(Ellenőrzés: 9 sor, az első: Vass Lilla · 5)*
 8. Azok a dolgozók, akik legalább a főnökük fizetésének háromnegyedét keresik, a főnök nevével. *(Ellenőrzés: 4 sor, az első: Berta Gergő · 690000 · Halmos Judit · 780000)*
 9. Azok a vevők, akik szeptemberben rendeltek, de azóta nem. *(Ellenőrzés: 7 · Kiss Anna; 11 · Ötvös Klára)*
 
@@ -2738,7 +2738,7 @@ SQL Serverben a `RECURSIVE` szó nem kell, elég a `WITH`. Jó, ha tudod, hogy i
 
 **Bemelegítés**
 
-1. Az átlagnál nehezebb termékek neve és tömege. *(Ellenőrzés: 10 sor, az első: Diós bejgli · 500)*
+1. Az átlagnál nehezebb termékek neve és tömege, a legnehezebb elöl. *(Ellenőrzés: 10 sor, az első: Diós bejgli · 500)*
 2. A legkorábban regisztrált vevő neve, `LIMIT` nélkül. *(Ellenőrzés: Kiss Anna · 2024-03-11)*
 3. Azok a termékek, amelyekben van dióféle (allergén), `IN`-nel. *(Ellenőrzés: 6 sor, az első: Eszterházy-torta)*
 
@@ -2747,13 +2747,13 @@ SQL Serverben a `RECURSIVE` szó nem kell, elég a `WITH`. Jó, ha tudod, hogy i
 4. Azok a termékek, amelyekben **nincs** tej. Figyelj arra is, amelyhez egyetlen allergén sincs felírva! *(Ellenőrzés: 5 sor, az első: Vegán csokitorta)*
 5. A dolgozók neve, fizetése, és hogy mennyivel tér el a beosztásuk átlagfizetésétől. Ablakfüggvénnyel. *(Ellenőrzés: 9 sor, az első: Halmos Judit · üzletvezető · 780000 · 0)*
 6. Vevőnként a legutóbbi rendelés időpontja, csak azoknál, akik rendeltek már, a legrégebbi elöl. *(Ellenőrzés: 15 sor, az első: Kiss Anna · 2026-09-28 15:19:00)*
-7. Az átlagosnál nagyobb értékű rendelések azonosítója és értéke. Használj `WITH`-et! *(Ellenőrzés: 21 sor, az első: 54 · 20860)*
+7. Az átlagosnál nagyobb értékű rendelések azonosítója és értéke. A legnagyobb elöl. Használj `WITH`-et! *(Ellenőrzés: 21 sor, az első: 54 · 20860)*
 
 **Kihívás**
 
-8. Minden vevő legutóbbi rendelésének **teljes** értéke. *(Ellenőrzés: 15 sor, az első: Kiss Anna · 54 · 20860)*
+8. Minden vevő legutóbbi rendelésének **teljes** értéke, a legnagyobb elöl. *(Ellenőrzés: 15 sor, az első: Kiss Anna · 54 · 20860)*
 9. Kategóriánként a legtöbbet eladott termék és a darabszáma. *(Ellenőrzés: 5 sor, az első: torta · Dobostorta · 40)*
-10. Hány nap telt el egy-egy vevő két egymást követő rendelése között? Vevőnként az átlagot írd ki, egy tizedesre, azoknál, akik legalább háromszor rendeltek. *(Ellenőrzés: 9 sor, az első: Kiss Anna · 9.6)*
+10. Hány nap telt el egy-egy vevő két egymást követő rendelése között? Vevőnként az átlagot írd ki, egy tizedesre, azoknál, akik legalább háromszor rendeltek. A legsűrűbben rendelő elöl. *(Ellenőrzés: 9 sor, az első: Kiss Anna · 9.6)*
 
 ---
 
@@ -3326,7 +3326,7 @@ A valóságban ritkán gépelsz adatot. Kapsz egy CSV-t, és az a dolgod, hogy b
 
 **Ablakból** a MariaDB-vel együtt települő HeidiSQL a legegyszerűbb: *Tools*, *Import CSV file*. Állítsd be a mezőelválasztót (magyar Excelből mentve `;`), a karakterkódolást, és azt, hogy az első sor fejléc. (A DBCode *Import Data* parancsa ugyanezt tudja, de az fizetős.)
 
-**SQL-lel** a `LOAD DATA` a leggyorsabb. A [`new-customers.csv`](data/new-customers.csv):
+**SQL-lel** a `LOAD DATA` a leggyorsabb. Hozd létre a `C:\import` mappát, és másold bele a [`new-customers.csv`](data/new-customers.csv) fájlt:
 
 ```text
 name;email;city;registered_on
@@ -3347,7 +3347,7 @@ SET email = NULLIF(@email, '');
 
 A `@email` egy változó: előbb oda kerül a mező, és az üres szövegből `NULL` lesz. Enélkül Deák Márton e-mail-címe üres szöveg lenne, és mivel az oszlop `UNIQUE`, a következő cím nélküli vevő már be sem férne. Az elérési útban `/` legyen, ne `\`.
 
-A `LOCAL` azt jelenti, hogy a fájlt a kliens olvassa be, és ezt nem minden kliens engedi. Ha hibát kapsz, hagyd el ezt az egy szót: ilyenkor a szerver olvassa a fájlt, hiszen most ugyanazon a gépen fut. A szerver viszont a saját Windows-fiókjával dolgozik, a Dokumentumok mappádba nem biztos, hogy belát: tedd a fájlt közös helyre, például a `C:\import` mappába.
+A `LOCAL` azt jelenti, hogy a fájlt a kliens olvassa be, és ezt nem minden kliens engedi. Ha hibát kapsz, hagyd el ezt az egy szót: ilyenkor a szerver olvassa a fájlt, hiszen most ugyanazon a gépen fut. A szerver viszont a saját Windows-fiókjával dolgozik, a Dokumentumok mappádba nem biztos, hogy belát. Ezért van a fájl a `C:\import` mappában.
 
 **A biztos módszer** nagyobb vagy bizonytalan adatnál: importálj egy ideiglenes, csupa szöveges táblába, nézd meg, mi jött, és onnan `INSERT … SELECT`-tel tedd a helyére, közben javítva, ami kell. A hibás sorokat így ki tudod listázni, nem az import közepén derül ki, hogy a 4 312. sorban a dátum helyén *nem tudom* áll.
 
@@ -4144,6 +4144,7 @@ Ha egy webáruházas feladatban csak egyetlen dolgot jegyzel meg ebből a fejeze
 A kapcsolótáblának kétféleképpen lehet elsődleges kulcsa:
 
 ```sql
+-- két részlet egy-egy CREATE TABLE-ből, önmagukban nem futnak
 -- A: összetett kulcs
 PRIMARY KEY (product_id, allergen_id)
 
@@ -4244,6 +4245,7 @@ Itt az irány számít: a krémeshez ajánljuk a kávét, nem a kávéhoz a kré
 SQL Serveren ez a tábla nem jön létre:
 
 ```sql
+-- SQL Server
 CREATE TABLE product_pairings (
     product_id INT NOT NULL REFERENCES products (id) ON DELETE CASCADE,
     recommended_id INT NOT NULL REFERENCES products (id) ON DELETE CASCADE,
@@ -4351,9 +4353,9 @@ Az ellenőrző értékek is a frissen betöltött adatbázishoz tartoznak.
 
 **Lekérdezések**
 
-1. Az egyes allergének neve, és hogy hány termékben vannak benne. A nulla is kell! *(Ellenőrzés: 6 sor, az első: tej · 23)*
+1. Az egyes allergének neve, és hogy hány termékben vannak benne. A nulla is kell! A legtöbb elöl. *(Ellenőrzés: 6 sor, az első: tej · 23)*
 2. Mely termékekhez kell dió, és egyenként mennyi? *(Ellenőrzés: 4 sor, az első: Eszterházy-torta · 0.030)*
-3. Hány darabot lehet elkészíteni a mostani készletből az egyes termékekből? A szűkös hozzávaló a döntő: `MIN(FLOOR(stock / quantity))`. *(Ellenőrzés: 13 sor, az első: Gesztenyepüré · 24)*
+3. Hány darabot lehet elkészíteni a mostani készletből az egyes termékekből? A szűkös hozzávaló a döntő: `MIN(FLOOR(stock / quantity))`. A legkevesebb elöl. *(Ellenőrzés: 13 sor, az első: Gesztenyepüré · 24)*
 4. Mely vevők rendeltek már Dobostortát **és** Krémest is, akár külön alkalommal? *(Ellenőrzés: 4 sor, az első: Kiss Anna)*
 5. Mely termékekben van pontosan ugyanannyi allergén, mint a Zserbóban? *(Ellenőrzés: Somlói galuska; Diós bejgli)*
 
@@ -5566,7 +5568,7 @@ Ismétléshez: [CREATE VIEW](https://dev.mysql.com/doc/refman/8.4/en/create-view
 2. Függvény `full_price(p_product_id, p_quantity)`: 10 darabtól 5, 20 darabtól 10 százalék kedvezménnyel.
 3. Eljárás `raise_prices(p_category_id, p_percent)`: egy kategória árait emeli, tíz forintra kerekítve. Dobjon hibát, ha a százalék 0-nál kisebb vagy 50-nél nagyobb.
 4. Trigger, amely megakadályozza, hogy egy `átvett` rendelés tételeit módosítsák.
-5. Bővítsd az eljárást: a készletből is vonja le a hozzávalókat, és ha valamelyik nem elég, ne rögzítse a rendelést.
+5. Bővítsd az eljárást: a készletből is vonja le a hozzávalókat, és ha valamelyik nem elég, ne rögzítse a rendelést. (A készlet két tizedesre kerekít, mint a 9. fejezet 8. feladatában.)
 
 ---
 
@@ -5745,7 +5747,7 @@ Ismétléshez: [MySQL: jogosultságok](https://dev.mysql.com/doc/refman/8.4/en/p
 
 ## Gyakorló feladatok
 
-1. Hozz létre egy `reporter` felhasználót, aki csak az `order_summary` nézetet (15. fejezet) olvashatja. Lépj be vele, és próbáld ki, hogy a `customers` táblát tényleg nem látja-e.
+1. Hozd létre újra a 15.1. rész `order_summary` nézetét (az újratöltés eldobta), és egy `reporter` felhasználót, aki csak ezt olvashatja. Lépj be vele, és próbáld ki, hogy a `customers` táblát tényleg nem látja-e.
 2. A könyvelő a dolgozók nevét és fizetését látja, de nem módosíthatja. Hogyan oldod meg nézettel?
 3. Írd be a 16.4. rossz lekérdezésébe, mit gépelne be valaki, hogy csak a budapesti vevőket kapja meg. Aztán írd át paraméteresre, és próbáld ki ugyanazt a szöveget.
 4. Nézd meg a legutóbbi programodat: van benne összefűzött SQL? Javítsd ki.
@@ -5766,7 +5768,7 @@ Egy adatbázist háromféleképpen lehet elveszíteni: elromlik a gép, valaki e
 
 A **dump** egy SQL-szkript: `CREATE TABLE` és `INSERT` utasítások, amelyekből az egész adatbázis újra felépíthető. Pontosan olyan, mint a [`pastry-shop-mysql.sql`](data/pastry-shop-mysql.sql), amellyel a jegyzetet kezdted. Ha beadandó projekthez vagy vizsgamunkához adatbázist kérnek, ezt kell mellékelni.
 
-A dumpot a szerverrel együtt települő parancssori program készíti. Nyiss egy terminált a MariaDB `bin` mappájában (`C:\Program Files\MariaDB 12.3\bin`, a szám a verziódtól függ). PowerShellben az aktuális mappa programja elé `.\` kell: `.\mariadb-dump`.
+A dumpot a szerverrel együtt települő parancssori program készíti. Nyiss egy terminált a MariaDB `bin` mappájában (`C:\Program Files\MariaDB 12.3\bin`, a szám a verziódtól függ). PowerShellben az aktuális mappa programja elé `.\` kell: `.\mariadb-dump`. A mentés helyét, a `C:\backup` mappát előbb hozd létre, a program nem teszi meg helyetted.
 
 ```text
 mariadb-dump -u root --single-transaction --routines --triggers --default-character-set=utf8mb4 --databases pastry_shop --result-file=C:\backup\pastry-shop-2026-12-22.sql
