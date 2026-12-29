@@ -943,7 +943,7 @@ A zárójelben az elvárt eredmény áll. Ha nem ezt kapod, nézd meg, melyik so
 
 1. A fagylaltok (4-es kategória) neve és ára. *(Ellenőrzés: 4 sor, az első: Vaníliafagylalt · 450)*
 2. A vevők neve és telefonszáma, név szerint. *(Ellenőrzés: 20 sor, az első: Bíró Levente · +36 30 555 1370)*
-3. Azok a termékek, amelyek 2019. március 1-je óta kaphatók, a cukrászda nyitónapja óta. *(Ellenőrzés: 10 sor, az első: Dobostorta)*
+3. Azok a termékek, amelyeket a cukrászda nyitónapján, 2019. március 1-jén vezettek be. *(Ellenőrzés: 10 sor, az első: Dobostorta)*
 4. A 400 ezer forintnál többet kereső dolgozók neve és beosztása, fizetés szerint csökkenően. *(Ellenőrzés: 7 sor, az első: Halmos Judit · üzletvezető)*
 
 **Alapfeladatok**
@@ -958,7 +958,7 @@ A zárójelben az elvárt eredmény áll. Ha nem ezt kapod, nézd meg, melyik so
 **Kihívás**
 
 11. Mennyit érnek a raktárban lévő alapanyagok egyenként (`stock * unit_cost`)? Az öt legértékesebb. *(Ellenőrzés: 5 sor, az első: vaj · 52080)*
-12. Azok a kapható termékek, amelyek vagy péksütemények, vagy 100 grammnál könnyebb sütemények. *(Ellenőrzés: 7 sor, az első: Zserbó · 2 · 80)*
+12. Azok a kapható termékek, amelyek vagy péksütemények, vagy 500 forintnál olcsóbb fagylaltok. *(Ellenőrzés: 7 sor, az első: Sajtos pogácsa · 3 · 290)*
 13. Azok a vevők, akikről az e-mail-cím és a telefonszám közül **pontosan az egyik** hiányzik. *(Ellenőrzés: 7 sor, az első: Nagy Balázs)*
 14. A novemberi rendelések (`orders`) azonosítója és időpontja. Ellenőrizd, hogy a hónap utolsó napja is benne van-e! *(Ellenőrzés: 17 sor, az első: 37 · 2026-11-01 09:23:00)*
 
@@ -3448,7 +3448,7 @@ Ismétléshez: [INSERT](https://dev.mysql.com/doc/refman/8.4/en/insert.html), [U
 2. `UPDATE products SET price = 1290 WHERE name = 'Sajttorta' OR name = 'Citromtorta';` lefut kétszer egymás után. Mi változik másodszorra?
 3. `INSERT INTO product_allergens VALUES (5, 1);`, pedig ez a sor már létezik.
 4. `UPDATE order_items SET quantity = 0 WHERE order_id = 1;`
-5. `DELETE FROM employees WHERE id = 2;` Két okból sem sikerülhet. Mi a kettő?
+5. `DELETE FROM employees WHERE id = 5;` Két okból sem sikerülhet. Mi a kettő?
 
 ## Gyakorló feladatok
 
@@ -3469,7 +3469,7 @@ Minden feladat előtt állítsd vissza az adatbázist, és minden módosítás u
 
 **Kihívás**
 
-8. Vond le a készletből egy Dobostorta alapanyagait a receptje szerint.
+8. Vond le a készletből egy Dobostorta alapanyagait a receptje szerint. Nézd meg utána a vajat: miért nem pontosan 0,025 kg-mal lett kevesebb?
 9. Töröld azokat a vevőket, akik soha nem rendeltek. *(5 sor)*
 10. Az áremelés előtt mentsd el az összes mostani árat egy `price_history` táblába (termék, ár, dátum), és csak utána emelj. A táblát is te tervezd meg.
 
@@ -4901,7 +4901,7 @@ Ismétléshez: [MySQL: optimalizálás indexekkel](https://dev.mysql.com/doc/ref
 
 Mindet a `pastry_big` adatbázisban. Írd fel az időt és az `EXPLAIN` sorát index nélkül és indexszel.
 
-1. A 2024-es év bevétele. Írd meg rossz (`YEAR(…)`) és jó alakban is.
+1. A 2024. márciusi bevétel, indexszel a `sold_at` oszlopon. Írd meg rossz (`YEAR(…)` és `MONTH(…)`) és jó alakban is. Segít-e ugyanez az index a teljes 2024-es évnél?
 2. Azok az eladások, amelyeknél kupont használtak. Segít-e index, ha a sorok ezreléke felel meg?
 3. A tíz legtöbbet költő vevő. Milyen lefedő index gyorsítana rajta a legtöbbet?
 4. Egy vevő legutóbbi öt vásárlása: `WHERE customer_no = ? ORDER BY sold_at DESC LIMIT 5`. Tervezz hozzá összetett indexet, és ellenőrizd, hogy eltűnt-e a `Using filesort`.
